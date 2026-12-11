@@ -1,6 +1,6 @@
 cask "paneflipapp" do
   # A release pull request raises this together with MARKETING_VERSION in macos/project.yml (the Tests workflow checks).
-  version "2.0"
+  version "2.0.1"
   # The disk image is built when the release is published, after this file is merged: its checksum cannot be known here.
   sha256 :no_check
 
@@ -41,16 +41,22 @@ cask "paneflipapp" do
 
 
 
+
   # BEGIN release notes (written by the Release workflow of the app)
   caveats <<~'EOS'
-    What's new in PaneFlip 2.0:
+    What's new in PaneFlip 2.0.1:
 
-    Zone and layout grids open in the system's Mission Control, and the island is simpler (#839)
-
-    A zone's windows, and every zone of every display at once, now open in the system's own Mission Control, laid out inside their zones. You choose a window with the mouse, the arrow keys and Return, or a search; the layout grid scrolls smoothly and cards can be dropped on other zones.
-
-    * The three and four fingers choice no longer shows a warning (#835)
-    * The active layout can be edited with a right click in the scene's layout choice (#837)
+    * The grid view no longer leaves a search bar stuck on screen when no zone has a window (#849)
+    * A zone's Mission Control no longer opens on a display with a full screen app (#851)
+    * Mission Control views no longer touch a display with a full screen app (#853)
+    * The undo message stays for three seconds (#855)
+    * Windows slide when another one comes to the front of a zone (#857)
+    * The button to open selected apps is gone (#859)
+    * The island's buttons show only their symbols when their words do not fit (#861)
+    * A window brought to the front of a zone slides wrongly when the layout scrolls to it (#863)
+    * A new window of a zone's app slides into its zone (#865)
+    * Windows waiting behind a zone stay at the nearest display edge (#867)
+    * A hidden or minimized window comes back without jumping into its zone (#869)
 
     PaneFlip runs only on macOS 27 with System Integrity Protection off: https://github.com/ffferitkartalll/paneflipapp#requirements
 
